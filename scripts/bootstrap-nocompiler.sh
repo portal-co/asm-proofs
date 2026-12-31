@@ -5,12 +5,17 @@ ROOT=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)
 # shellcheck source=build-env.sh
 source "$ROOT/scripts/build-env.sh"
 
-PIN=c9a6bd63810fdda8e635d7c8df550f65f07c7599
+PIN=$(sed -n '/^\[nocompiler\]/,/^\[/ s/^rev = "\([0-9a-f]\{40\}\)"$/\1/p' "$ROOT/tools.lock")
+URL=$(sed -n '/^\[nocompiler\]/,/^\[/ s/^repo = "\(.*\)"$/\1/p' "$ROOT/tools.lock")
+LOCK_TOOLCHAIN=$(sed -n '/^\[nocompiler\]/,/^\[/ s/^lean_toolchain = "\(.*\)"$/\1/p' "$ROOT/tools.lock")
+if [[ ! "$PIN" =~ ^[0-9a-f]{40}$ || -z "$URL" || -z "$LOCK_TOOLCHAIN" ]]; then
+  printf 'ERROR: invalid NoCompiler pins in %s\n' "$ROOT/tools.lock" >&2
+  exit 1
+fi
 UPSTREAM="$ROOT/.upstream/NoCompiler"
-URL=https://github.com/nocompiler-dev/NoCompiler.git
 mkdir -p "$ROOT/.upstream"
 if [[ ! -d "$UPSTREAM/.git" ]]; then
-  git clone --filter=blob:none --no-checkout "$URL" "$UPSTREAM"
+  git clone --filter=blob:none "$URL" "$UPSTREAM"
 fi
 EXCLUDE="$UPSTREAM/.git/info/exclude"
 if ! grep -Fqx "/lean/.lake" "$EXCLUDE"; then
@@ -29,6 +34,11 @@ if [[ "$ACTUAL" != "$PIN" ]]; then
 fi
 
 TOOLCHAIN=$(<"$UPSTREAM/lean/lean-toolchain")
+if [[ "$TOOLCHAIN" != "$LOCK_TOOLCHAIN" ]]; then
+  printf 'ERROR: NoCompiler toolchain %s does not match tools.lock %s\n' \
+    "$TOOLCHAIN" "$LOCK_TOOLCHAIN" >&2
+  exit 1
+fi
 if ! elan toolchain list | grep -Fqx "$TOOLCHAIN"; then
   elan toolchain install "$TOOLCHAIN"
 fi

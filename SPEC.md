@@ -107,16 +107,19 @@ Domain: `asm-proofs.evidence.v1\0`.
 | 12 | string list | Sorted, unique transitive axiom names |
 | 13 | hash | Canonical artifact-list digest |
 | 14 | string | Verifier implementation measurement |
+| 15 | string list | Sorted trusted-definition names |
+| 16 | string | `accepted` or `review-required` audit status |
 
 The transport bundle also contains the statement, proof, kernel export, image,
 and producer report as artifacts. Every artifact appears in the artifact list.
 The verifier recomputes the expected statement from the image and contract; a
 supplied statement digest alone is insufficient.
 
-Default auto-approval accepts only `total` evidence and exactly these axioms:
-`Classical.choice`, `Quot.sound`, and `propext`. Any other policy is explicit and
-visible in the resulting claims. `sorryAx`, user axioms, and native-compiler
-axioms are rejected by default.
+Default auto-approval accepts only `total` evidence, exactly these axioms:
+`Classical.choice`, `Quot.sound`, and `propext`, an `accepted` audit status, and
+a trusted-definition set that exactly matches the pinned policy allowlist. Any
+other policy is explicit and visible in the resulting claims. `sorryAx`, user
+axioms, and native-compiler axioms are rejected by default.
 
 ## 6. Compile approval
 
@@ -139,7 +142,7 @@ Domain: `asm-proofs.compile-approval.v1\0`.
 Approval signature bytes are:
 
 ```text
-u16be(34) || "asm-proofs.approval-signature.v1\0" ||
+u16be(33) || "asm-proofs.approval-signature.v1\0" ||
 approval_digest[32] || evidence_digest[32]
 ```
 
@@ -231,5 +234,8 @@ exported theorem, the QEMU log, and negative logs. The theorem is total and uses
 only the three standard axioms. QEMU prints `PASS: add(3,4)=7`.
 
 The one-byte `add`→`sub` mutation fails with a Lean declaration type mismatch.
-The mutated image is not executed. Absolute paths in raw producer output record
-the producer's local layout; portable evidence must use Section 5.
+The mutated image is not executed. Direct Lean builds accept the theorem, while
+the generic `proof check` rejects elaboration extensions in the pinned Arm model.
+The evidence therefore has `review-required` status until that trust policy is
+reviewed. Absolute paths in raw producer output record the producer's local
+layout; portable evidence must use Section 5.

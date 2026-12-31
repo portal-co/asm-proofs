@@ -1,0 +1,4 @@
+[profile] Inspect the failing instruction and its type annotations.
+https://github.com/nocompiler-dev/NoCompiler/blob/main/docs/reference/syntax.md
+https://github.com/nocompiler-dev/NoCompiler/blob/main/docs/guides/handwritten-proofs.md
+unsupported: REJECTED /Users/grahamkelly/gx/Code-local/portal-hot/asm-proofs/fixtures/aarch64/unsupported.s:10: [profile] a computed jump ('br', a jump table) is outside the profile; compile with -fno-jump-tables

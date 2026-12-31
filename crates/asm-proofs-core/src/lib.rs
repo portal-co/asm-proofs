@@ -1,3 +1,6 @@
+/// Version of the standalone safe-assembly proof wire schema.
+pub const SCHEMA_VERSION: u32 = 1;
+
 #[cfg(test)]
 mod tests {
     #[test]

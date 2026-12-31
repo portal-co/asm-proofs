@@ -1,0 +1,31 @@
+{
+  "checker_status": "accepted",
+  "diagnostic": {
+    "artifacts": {},
+    "documentation": "https://github.com/nocompiler-dev/NoCompiler/blob/main/docs/trust.md",
+    "next_actions": [
+      {
+        "action": "inspect",
+        "message": "Only the checker accepted. Run prove with the same conditions for a Lean theorem."
+      }
+    ],
+    "proof_established": false,
+    "reason": "checker-accepted",
+    "remaining_obligations": null,
+    "status": "checker-accepted"
+  },
+  "file": "/Users/grahamkelly/gx/Code-local/portal-hot/asm-proofs/fixtures/aarch64/add.s",
+  "functions": [
+    {
+      "error": null,
+      "evidence": null,
+      "name": "add",
+      "queries": 0,
+      "status": "checked"
+    }
+  ],
+  "global_errors": [],
+  "schema_version": 1,
+  "status": "checker-accepted",
+  "target": "aarch64"
+}

@@ -1,0 +1,2 @@
+add: checked (0 queries, 71 µs)
+prove: not proved: /Volumes/Large Files/asm-proofs/tmp/nocompiler-proof-auAEPC/Proof.lean:39:2: error: (kernel) declaration type mismatch, 'NoCompiler.ISA.AArch64.Export.add.chk_add._proof_1_3' has type

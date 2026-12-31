@@ -34,6 +34,11 @@ one-word proof mutation. Replay evidence is in `evidence/replay/`.
 missing-binary status 69, and bounded-timeout status 124 with preserved logs.
 Loader evidence is in `evidence/qemu/`.
 
+The [Phase 0 decision](evidence/phase-0-status.md) is a narrowed GO for research
+and schema-only work. Production auto-approval, x86-64 support, and any claim
+that `asm-arch` is proved remain NO-GO. Run `./scripts/check-phase-0.sh` to check
+the complete gate and confirm that auto-approval is refused.
+
 Aeneas and Charon CLIs are not installed in the current environment. The Aeneas
 Lean project is only an import smoke test, not a Rust translation proof.
 
@@ -47,6 +52,7 @@ cargo test --workspace --locked
 ./scripts/export-evidence.sh
 ./scripts/replay-offline.sh
 ./scripts/test-qemu-loader.sh
+./scripts/check-phase-0.sh
 ```
 
 Run the complete isolated acceptance test:

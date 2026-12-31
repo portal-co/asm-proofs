@@ -1,0 +1,5 @@
+phase_0_wall_seconds=1358
+phase_0_status=0
+clean_lean_build_jobs=2048
+network_isolation=sandbox-exec
+artifact_volume="/Volumes/Large Files"

@@ -36,8 +36,9 @@ Loader evidence is in `evidence/qemu/`.
 
 The [Phase 0 decision](evidence/phase-0-status.md) is a narrowed GO for research
 and schema-only work. Production auto-approval, x86-64 support, and any claim
-that `asm-arch` is proved remain NO-GO. Run `./scripts/check-phase-0.sh` to check
-the complete gate and confirm that auto-approval is refused.
+that `asm-arch` is proved remain NO-GO. Full Linux CI run `52959049759` passed.
+Run `./scripts/check-phase-0.sh` to check the complete gate and confirm that
+auto-approval is refused.
 
 Aeneas and Charon CLIs are not installed in the current environment. The Aeneas
 Lean project is only an import smoke test, not a Rust translation proof.

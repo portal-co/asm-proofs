@@ -3,3 +3,6 @@ phase_0_status=0
 clean_lean_build_jobs=2048
 network_isolation=sandbox-exec
 artifact_volume="/Volumes/Large Files"
+linux_ci_run=52959049759
+linux_ci_result=success
+linux_ci_head=79302947e4ce15dbb18720eb758f8f701ab4486c

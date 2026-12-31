@@ -5,13 +5,17 @@ ROOT=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)
 BUNDLE=${1:-"$ROOT/evidence/portable/evidence.json"}
 WORK=$(mktemp -d "${TMPDIR:-/tmp}/asm-proofs-qemu-test.XXXXXX")
 printf 'QEMU test artifacts: %s\n' "$WORK"
+mkdir -p "$WORK/images"
+python3 "$ROOT/scripts/extract_images.py" "$BUNDLE" "$WORK/images"
+ORIGINAL_IMAGE="$WORK/images/leaf.elf"
+MUTATED_IMAGE="$WORK/images/mutated.elf"
 
 "$ROOT/scripts/load-leaf.sh" \
-  "$ROOT/evidence/leaf/leaf.elf" "$WORK/original" "$BUNDLE"
+  "$ORIGINAL_IMAGE" "$WORK/original" "$BUNDLE"
 grep -q "PASS: add(3,4)=7" "$WORK/original/qemu.log"
 
 if "$ROOT/scripts/load-leaf.sh" \
-  "$ROOT/evidence/leaf/mutated.elf" "$WORK/mutated" "$BUNDLE" \
+  "$MUTATED_IMAGE" "$WORK/mutated" "$BUNDLE" \
   >"$WORK/mutated.log" 2>&1; then
   printf 'ERROR: mutated image reached the loader success path\n' >&2
   exit 1
@@ -25,12 +29,12 @@ fi
 set +e
 QEMU_SYSTEM_AARCH64=/nonexistent/qemu \
   "$ROOT/scripts/qemu-leaf.sh" \
-  "$ROOT/evidence/leaf/leaf.elf" "$WORK/missing-qemu.log" \
+  "$ORIGINAL_IMAGE" "$WORK/missing-qemu.log" \
   >"$WORK/missing-qemu.stdout" 2>&1
 MISSING_STATUS=$?
 ASM_PROOFS_QEMU_TIMEOUT=0.001 \
   "$ROOT/scripts/qemu-leaf.sh" \
-  "$ROOT/evidence/leaf/leaf.elf" "$WORK/timeout.log" \
+  "$ORIGINAL_IMAGE" "$WORK/timeout.log" \
   >"$WORK/timeout.stdout" 2>&1
 TIMEOUT_STATUS=$?
 set -e

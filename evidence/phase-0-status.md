@@ -34,7 +34,7 @@ Task briefs 01–06 are complete. This report and `scripts/check-phase-0.sh` clo
 3. **x86-64 model selection**: Kraken, Zellic, x86lean, and sail-x86 still need an exact-byte spike. No x86-64 auto-approval is permitted.
 4. **RV64 coverage**: the initial spike selected AArch64. RV64 remains untested.
 5. **Consumer integration**: jsaw FFI lowering, DreamComp sealed openings, signed compile approvals, and production runtime mapping have not been implemented.
-6. **Linux CI sandbox**: the retry passed Lean installation but failed because unprivileged user namespaces are disabled. A sudo network-namespace fallback now has mocked regression coverage and a passing macOS replay; Linux validation is still pending. Earlier standalone and Task 03 public runs passed.
+6. **Linux CI sandbox and fixtures**: the sudo offline replay passed on Linux. The loader then exposed a cross-platform fixture mismatch, so tests now extract the exact images embedded in each fresh bundle. Static and fresh-bundle loader tests pass locally; the complete Linux run is still pending. Earlier standalone and Task 03 public runs passed.
 
 ## Required next decisions
 

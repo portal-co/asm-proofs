@@ -13,3 +13,5 @@
 
 These are software-emulated guest results, not macOS host or Linux coverage.
 The loader is a Phase 0 test harness, not the production W^X memory mapper.
+The test now extracts original and mutated images from the bundle being tested,
+so fresh Linux and macOS links cannot be confused with tracked fixture bytes.

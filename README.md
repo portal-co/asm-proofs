@@ -30,6 +30,9 @@ implementations must reproduce the same commitments and evidence digest.
 `./scripts/replay-offline.sh` also rebuilt the proof from clean pinned sources
 with network access denied, reproduced the statement digest, and rejected a
 one-word proof mutation. Replay evidence is in `evidence/replay/`.
+`./scripts/test-qemu-loader.sh` also verifies digest rejection before QEMU,
+missing-binary status 69, and bounded-timeout status 124 with preserved logs.
+Loader evidence is in `evidence/qemu/`.
 
 Aeneas and Charon CLIs are not installed in the current environment. The Aeneas
 Lean project is only an import smoke test, not a Rust translation proof.
@@ -43,6 +46,7 @@ cargo test --workspace --locked
 ./scripts/spike-leaf.sh
 ./scripts/export-evidence.sh
 ./scripts/replay-offline.sh
+./scripts/test-qemu-loader.sh
 ```
 
 Run the complete isolated acceptance test:

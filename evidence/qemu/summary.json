@@ -1,0 +1,10 @@
+{
+  "original_exit": 0,
+  "original_result": "PASS: add(3,4)=7",
+  "mutated_exit": 77,
+  "mutated_qemu_invoked": false,
+  "mutated_rejection": "image digest mismatch",
+  "missing_qemu_exit": 69,
+  "timeout_exit": 124,
+  "timeout_log": "QEMU timeout after 0.001 seconds"
+}

@@ -48,5 +48,6 @@ if [[ ! -f "$WORK/timeout.log" ]]; then
   printf 'ERROR: QEMU timeout did not preserve its log\n' >&2
   exit 1
 fi
+grep -q "QEMU timeout after" "$WORK/timeout.log"
 
 printf 'PASS: loader rejected mutation before entry; QEMU prerequisite and timeout checks passed\n'

@@ -78,6 +78,7 @@ mkdir -p "$CLEAN/tmp"
   fi
   grep -q "bundle is not auto-approvable" "$CLEAN/auto-approval.log"
   ./scripts/replay-offline.sh "$CLEAN/exported/evidence.json"
+  ./scripts/test-qemu-loader.sh "$CLEAN/exported/evidence.json"
 )
 
 MISSING=()

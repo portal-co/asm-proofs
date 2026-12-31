@@ -197,6 +197,9 @@ The loader must:
 
 Wasm and MiniBC use registered host trampolines. C and Rust use linked native
 trampolines. None of these targets gains arbitrary inline native execution.
+`scripts/load-leaf.sh` is only a Phase 0 test loader; production W^X mapping is
+still required. `evidence/qemu/` records digest rejection before QEMU, missing
+binary status 69, and timeout status 124 with preserved logs.
 
 ## 9. NoCompiler adapter
 
@@ -238,9 +241,10 @@ Cargo config, never in this repository.
 
 `tools.lock` pins NoCompiler, Aeneas, both Lean toolchains, and the vendored
 AArch64 model. CI runs the standalone Rust tests, both Lean projects, a fresh
-portable export, bundle verification, the QEMU leaf spike, and an offline replay
-with OS-level network denial. Missing tools, sandboxes, or guest prerequisites
-are reported as open coverage rather than replaced with host results.
+portable export, bundle verification, the QEMU leaf spike, an offline replay
+with OS-level network denial, and loader rejection tests. Missing tools,
+sandboxes, or guest prerequisites are reported as open coverage rather than
+replaced with host results.
 
 ## 12. Current Phase 0 evidence
 

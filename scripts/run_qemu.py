@@ -6,6 +6,13 @@ import subprocess
 import sys
 
 
+def stop_process(process: subprocess.Popen) -> None:
+    try:
+        process.kill()
+    except ProcessLookupError:
+        pass
+
+
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--timeout", type=float, required=True)
@@ -29,17 +36,19 @@ def main() -> None:
         output, _ = process.communicate(timeout=args.timeout)
     except subprocess.TimeoutExpired:
         timed_out = True
-        process.kill()
+        stop_process(process)
         output, _ = process.communicate()
     except OSError as error:
-        process.kill()
+        stop_process(process)
         raise SystemExit(f"unable to read QEMU output: {error}") from error
 
+    if timed_out:
+        output += f"\nQEMU timeout after {args.timeout} seconds\n".encode()
     try:
         with open(args.log, "wb") as log:
             log.write(output)
     except OSError as error:
-        process.kill()
+        stop_process(process)
         raise SystemExit(f"unable to write QEMU log {args.log}: {error}") from error
     sys.stdout.buffer.write(output)
     if timed_out:

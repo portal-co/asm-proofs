@@ -1,0 +1,39 @@
+{
+  "checker_status": "accepted",
+  "diagnostic": {
+    "artifacts": {},
+    "documentation": "https://github.com/nocompiler-dev/NoCompiler/blob/main/docs/trust.md",
+    "next_actions": [],
+    "proof_established": true,
+    "reason": "proved",
+    "remaining_obligations": null,
+    "status": "proved"
+  },
+  "file": "/Users/grahamkelly/gx/Code-local/portal-hot/asm-proofs/fixtures/aarch64/add.s",
+  "functions": [
+    {
+      "error": null,
+      "evidence": {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "kind": "total",
+        "lean_module": "/Volumes/Large Files/asm-proofs/tmp/asm-proofs-qemu-test.tbQAm7/original/Approved.lean",
+        "theorem": "NoCompiler.ISA.AArch64.Export.add.meets_add"
+      },
+      "name": "add",
+      "queries": 0,
+      "status": "proved"
+    }
+  ],
+  "global_errors": [],
+  "proof_attempt": {
+    "reason": null,
+    "status": "proved"
+  },
+  "schema_version": 1,
+  "status": "proved",
+  "target": "aarch64"
+}

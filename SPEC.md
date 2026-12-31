@@ -238,9 +238,9 @@ Cargo config, never in this repository.
 
 `tools.lock` pins NoCompiler, Aeneas, both Lean toolchains, and the vendored
 AArch64 model. CI runs the standalone Rust tests, both Lean projects, a fresh
-portable export, bundle verification, and the QEMU leaf spike. Missing tools or
-guest prerequisites are reported as open coverage rather than replaced with
-host results.
+portable export, bundle verification, the QEMU leaf spike, and an offline replay
+with OS-level network denial. Missing tools, sandboxes, or guest prerequisites
+are reported as open coverage rather than replaced with host results.
 
 ## 12. Current Phase 0 evidence
 
@@ -253,6 +253,10 @@ statement digest is SHA3-256 of `lake env lean AsmProofs/Statement.lean` output,
 and its proof digest is SHA3-256 of the exported `Add.lean`. The kernel digest
 is SHA3-256 of the selected Lean binary. Rust and Python tests recompute both
 bundle digests and validate every embedded artifact.
+
+`evidence/replay/` records a second clean build with no producer cache and no
+network access. It reproduces the statement digest and rejects a one-word proof
+mutation with a kernel declaration type mismatch.
 
 The one-byte `add`→`sub` mutation fails with a Lean declaration type mismatch.
 The mutated image is not executed. Direct Lean builds accept the theorem, while

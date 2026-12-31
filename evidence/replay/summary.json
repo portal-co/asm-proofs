@@ -1,0 +1,9 @@
+{
+  "audit_status": "review-required",
+  "clean_build_jobs": 2048,
+  "mutation_rejected": true,
+  "network_check": "PermissionError: [Errno 1] Operation not permitted",
+  "network_isolation": "sandbox-exec",
+  "producer_cache_used": false,
+  "statement_digest": "875247ee7e80d8c339f98e2c61cc09140c3ed82d80faf736fb03b00fb7279fe0"
+}

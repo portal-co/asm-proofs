@@ -77,6 +77,7 @@ mkdir -p "$CLEAN/tmp"
     exit 1
   fi
   grep -q "bundle is not auto-approvable" "$CLEAN/auto-approval.log"
+  ./scripts/replay-offline.sh "$CLEAN/exported/evidence.json"
 )
 
 MISSING=()

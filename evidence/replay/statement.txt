@@ -1,0 +1,9 @@
+theorem NoCompiler.ISA.AArch64.Export.add.meets_add : ∀ (T : NoCompiler.Typed.TokEnv),
+  NoCompiler.ISA.AArch64.Typed.Meets NoCompiler.ISA.AArch64.Export.add.code
+    [(NoCompiler.ISA.AArch64.Export.add.fn_add.entry, 4 * NoCompiler.ISA.AArch64.Export.add.fn_add.size)]
+    NoCompiler.ISA.AArch64.Export.add.fn_add.entry T NoCompiler.ISA.AArch64.Export.add.sig_add :=
+fun T =>
+  NoCompiler.ISA.AArch64.Typed.Fn.check_sound NoCompiler.ISA.AArch64.Export.add.fn_add
+    NoCompiler.ISA.AArch64.Export.add.code T NoCompiler.ISA.AArch64.Export.add.chk_add
+    (Eq.refl NoCompiler.ISA.AArch64.Export.add.fn_add.callees)
+    (Eq.refl NoCompiler.ISA.AArch64.Export.add.fn_add.sig.isPartial)

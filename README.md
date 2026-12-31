@@ -27,6 +27,9 @@ pinned model extensions. Consumer auto-approval remains blocked pending review.
 
 Export a fresh bundle with `./scripts/export-evidence.sh`. The Rust and Python
 implementations must reproduce the same commitments and evidence digest.
+`./scripts/replay-offline.sh` also rebuilt the proof from clean pinned sources
+with network access denied, reproduced the statement digest, and rejected a
+one-word proof mutation. Replay evidence is in `evidence/replay/`.
 
 Aeneas and Charon CLIs are not installed in the current environment. The Aeneas
 Lean project is only an import smoke test, not a Rust translation proof.
@@ -39,6 +42,7 @@ cargo test --workspace --locked
 (cd aeneas && lake update && lake build)
 ./scripts/spike-leaf.sh
 ./scripts/export-evidence.sh
+./scripts/replay-offline.sh
 ```
 
 Run the complete isolated acceptance test:

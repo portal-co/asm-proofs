@@ -1,0 +1,8 @@
+.upstream/
+.build/
+.lake/
+artifacts/
+target/
+*.llbc
+__pycache__/
+.DS_Store

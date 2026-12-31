@@ -1,0 +1,13 @@
+name = "asm-proofs"
+version = "0.0.1"
+defaultTargets = ["AsmProofs"]
+
+[[require]]
+name = "nocompiler"
+git = { url = "https://github.com/nocompiler-dev/NoCompiler.git", subDir = "lean" }
+rev = "c9a6bd63810fdda8e635d7c8df550f65f07c7599"
+
+[[lean_lib]]
+name = "AsmProofs"
+roots = ["AsmProofs"]
+globs = ["AsmProofs.+"]

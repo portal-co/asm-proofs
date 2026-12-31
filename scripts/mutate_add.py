@@ -2,6 +2,7 @@
 """Change one AArch64 add instruction byte to sub in an ELF image."""
 
 import os
+import shutil
 import struct
 import subprocess
 import sys
@@ -11,7 +12,8 @@ def main() -> None:
     if len(sys.argv) != 4:
         raise SystemExit("usage: mutate_add.py INPUT.elf OUTPUT.elf SYMBOL")
     source, destination, symbol = sys.argv[1:]
-    llvm_nm = os.environ.get("LLVM_NM", "/opt/homebrew/opt/llvm/bin/llvm-nm")
+    default_llvm_nm = shutil.which("llvm-nm") or "/opt/homebrew/opt/llvm/bin/llvm-nm"
+    llvm_nm = os.environ.get("LLVM_NM", default_llvm_nm)
     try:
         listing = subprocess.check_output(
             [llvm_nm, source], text=True, stderr=subprocess.STDOUT

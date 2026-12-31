@@ -138,21 +138,44 @@ def sandbox_prefix() -> tuple[list[str], str]:
             "-p",
             "(version 1)(allow default)(deny network-outbound)",
         ], "sandbox-exec"
-    if system == "Linux":
+    if system != "Linux":
+        raise PrerequisiteError(f"no offline sandbox for {system}")
+
+    attempts: list[tuple[list[str], str]] = [
+        (["unshare", "--user", "--map-root-user", "--net"], "unshare-user")
+    ]
+    if shutil.which("sudo"):
+        attempts.append(
+            (
+                [
+                    "sudo",
+                    "-n",
+                    "env",
+                    f"PATH={os.environ.get('PATH', '')}",
+                    f"HOME={os.environ.get('HOME', '')}",
+                    "unshare",
+                    "--net",
+                ],
+                "sudo-unshare",
+            )
+        )
+
+    errors = []
+    for prefix, name in attempts:
         try:
             result = subprocess.run(
-                ["unshare", "--user", "--map-root-user", "--net", "true"],
-                capture_output=True,
-                timeout=10,
-                check=False,
+                prefix + ["true"], capture_output=True, timeout=10, check=False
             )
         except (OSError, subprocess.TimeoutExpired) as error:
-            raise PrerequisiteError(f"unshare is unavailable: {error}") from error
+            errors.append(f"{name}: {error}")
+            continue
         if result.returncode == 0:
-            return ["unshare", "--user", "--map-root-user", "--net"], "unshare"
-        detail = result.stderr.decode("utf-8", errors="replace")
-        raise PrerequisiteError(f"network namespace is unavailable: {detail}")
-    raise PrerequisiteError(f"no offline sandbox for {system}")
+            return prefix, name
+        detail = result.stderr.decode("utf-8", errors="replace").strip()
+        errors.append(f"{name}: {detail}")
+    raise PrerequisiteError(
+        "network namespace is unavailable; no host fallback: " + "; ".join(errors)
+    )
 
 
 def offline_environment() -> dict[str, str]:

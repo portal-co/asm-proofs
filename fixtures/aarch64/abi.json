@@ -1,0 +1,1 @@
+{"hidden_proof_parameter":null,"note":"Phase 0 leaf; production safe calls require a host-issued capability","params":[{"register":"x0","type":"u64"},{"register":"x1","type":"u64"}],"result":{"register":"x0","type":"u64"},"schema":"asm-proofs.abi.v1"}

@@ -2,7 +2,7 @@
 
 Schema: `asm-proofs.v1`  
 Package version: 0.0.1  
-Status: Phase 0; the leaf spike is implemented, consumer approval is specified next
+Status: Phase 0; the leaf spike and portable evidence export are implemented; consumer approval is next
 
 ## 1. Purpose and boundaries
 
@@ -57,6 +57,13 @@ by path bytes:
 artifact = u32be(path.byte_length) || path || digest[32] || size:u64be
 ```
 
+A source-tree digest is `digest_fields(domain, [(1, artifact_list(files))])`.
+Files sort by relative POSIX path, and each file digest is SHA3-256 of its bytes.
+Model and decoder trees use `asm-proofs.model-tree.v1\0` and
+`asm-proofs.decoder-tree.v1\0` as their respective domains. Policy JSON files
+use sorted keys and no insignificant whitespace; their file bytes are hashed
+directly.
+
 JSON is a transport format only. Hash fields use 64 lowercase hex characters.
 Revisions use 40 lowercase hex characters. Binary artifacts use padded standard
 base64. Version-1 decoders reject unknown fields.
@@ -110,10 +117,17 @@ Domain: `asm-proofs.evidence.v1\0`.
 | 15 | string list | Sorted trusted-definition names |
 | 16 | string | `accepted` or `review-required` audit status |
 
-The transport bundle also contains the statement, proof, kernel export, image,
-and producer report as artifacts. Every artifact appears in the artifact list.
-The verifier recomputes the expected statement from the image and contract; a
-supplied statement digest alone is insufficient.
+The transport object has `schema_version`, `assembly`, `assembly_commitment`,
+`evidence`, and `evidence_digest` fields. The assembly and evidence objects
+mirror their tables above. Artifact entries contain `path`, `digest`, `size`,
+and optional `content_b64`. Small artifacts are embedded; large tools and source
+trees are external content-addressed references. Every artifact appears in the
+artifact list, which excludes display content from its digest.
+
+Producers normalize local paths before export, and exporters reject absolute
+local paths in the bundle. The verifier recomputes the expected statement from
+the image and contract; a supplied statement digest alone is insufficient.
+Bundle digests cover the canonical fields, not the display JSON.
 
 Default auto-approval accepts only `total` evidence, exactly these axioms:
 `Classical.choice`, `Quot.sound`, and `propext`, an `accepted` audit status, and
@@ -223,15 +237,22 @@ Git dependencies at full revisions. Local path patches belong only in a parent
 Cargo config, never in this repository.
 
 `tools.lock` pins NoCompiler, Aeneas, both Lean toolchains, and the vendored
-AArch64 model. CI runs the standalone Rust tests, both Lean projects, and the
-QEMU leaf spike. Missing tools or guest prerequisites are reported as open
-coverage rather than replaced with host results.
+AArch64 model. CI runs the standalone Rust tests, both Lean projects, a fresh
+portable export, bundle verification, and the QEMU leaf spike. Missing tools or
+guest prerequisites are reported as open coverage rather than replaced with
+host results.
 
 ## 12. Current Phase 0 evidence
 
 `evidence/leaf/` contains raw NoCompiler output for the final AArch64 ELF, the
 exported theorem, the QEMU log, and negative logs. The theorem is total and uses
 only the three standard axioms. QEMU prints `PASS: add(3,4)=7`.
+
+`evidence/portable/evidence.json` is the normalized transport bundle. Its
+statement digest is SHA3-256 of `lake env lean AsmProofs/Statement.lean` output,
+and its proof digest is SHA3-256 of the exported `Add.lean`. The kernel digest
+is SHA3-256 of the selected Lean binary. Rust and Python tests recompute both
+bundle digests and validate every embedded artifact.
 
 The one-byte `add`→`sub` mutation fails with a Lean declaration type mismatch.
 The mutated image is not executed. Direct Lean builds accept the theorem, while

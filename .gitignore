@@ -1,6 +1,6 @@
 .upstream/
 .build/
-.lake/
+.lake
 artifacts/
 target/
 *.llbc

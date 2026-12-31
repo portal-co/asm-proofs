@@ -20,8 +20,13 @@ Phase 0 has a reproducible AArch64 leaf spike:
 - QEMU execution of `add(3,4)=7` in the exact final ELF.
 - Rejection of a one-byte `add`→`sub` mutation before execution.
 
-Raw producer evidence is in `evidence/leaf/`. The portable commitment and approval
-schema is specified in `SPEC.md`; its consumer implementation is in later phases.
+Raw producer evidence is in `evidence/leaf/`. The normalized, cross-checked
+bundle is in `evidence/portable/evidence.json`. Its audit status is
+`review-required`: direct Lean builds pass, but the generic auditor rejects
+pinned model extensions. Consumer auto-approval remains blocked pending review.
+
+Export a fresh bundle with `./scripts/export-evidence.sh`. The Rust and Python
+implementations must reproduce the same commitments and evidence digest.
 
 Aeneas and Charon CLIs are not installed in the current environment. The Aeneas
 Lean project is only an import smoke test, not a Rust translation proof.
@@ -33,6 +38,7 @@ cargo test --workspace --locked
 (cd lean && lake update && lake build)
 (cd aeneas && lake update && lake build)
 ./scripts/spike-leaf.sh
+./scripts/export-evidence.sh
 ```
 
 Run the complete isolated acceptance test:
@@ -49,11 +55,12 @@ available, otherwise to `.build/` inside this repository.
 ## Layout
 
 - `crates/asm-proofs-core`: standalone Rust schema crate, version 0.0.1.
+- `crates/asm-proofs-cli`: bundle integrity and auto-approval verification.
 - `lean`: NoCompiler interface and leaf proof, using Lean 4.35.0.
 - `aeneas`: Aeneas import smoke test, using Lean 4.38.0-rc2.
 - `fixtures`: typed assembly and the test-harness wrapper.
 - `scripts`: pinned bootstrap, proof spike, QEMU runner, and standalone checks.
-- `evidence`: raw proof and runtime artifacts with SHA-256 sums.
+- `evidence`: raw artifacts, normalized portable bundles, and digest checks.
 - `SPEC.md`: normative wire formats, verification flow, and trust boundaries.
 
 ## License

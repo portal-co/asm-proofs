@@ -1,0 +1,1 @@
+{"entry":"_start; proof entry is add","flags":["--no-relax","-Ttext=0x40000000"],"image":"final ELF64 little-endian AArch64","input_order":["start.o","add.o"],"schema":"asm-proofs.link-policy.v1"}

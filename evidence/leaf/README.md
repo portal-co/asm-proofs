@@ -12,6 +12,10 @@ Produced by `./scripts/spike-leaf.sh` on 2026-12-31.
 - Negative result: Lean declaration type mismatch; mutated code was not executed.
 
 `prove.json` and `Add.lean` are raw producer outputs. Their absolute paths record
-the producer's local layout; Task 03 defines the portable evidence schema.
+the producer's local layout. The normalized bundle is `../portable/evidence.json`.
 The `_start` wrapper is test harness code, not part of the safety claim.
 The proof covers `add` inside the exact final `leaf.elf` executed by QEMU.
+
+Direct Lean builds accept the theorem with standard axioms. The generic
+`proof check` rejects elaboration extensions in the pinned Arm model, so the
+portable evidence remains `review-required` rather than auto-approvable.

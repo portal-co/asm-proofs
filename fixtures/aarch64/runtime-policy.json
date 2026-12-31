@@ -1,0 +1,1 @@
+{"cpu":"cortex-a57","machine":"virt","schema":"asm-proofs.runtime-policy.v1","semihosting":true,"timeout_seconds":15,"wrapper_trust":"test harness only; not part of the add safety claim"}

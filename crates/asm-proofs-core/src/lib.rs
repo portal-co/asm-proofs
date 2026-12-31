@@ -1,3 +1,6 @@
+mod types;
+pub use types::*;
+
 #[cfg(test)]
 mod tests {
     use std::collections::BTreeSet;
@@ -145,5 +148,31 @@ mod tests {
         let mut changed = original.clone();
         changed.image_digest = Hash32([99; 32]);
         assert_ne!(original.commitment().unwrap(), changed.commitment().unwrap());
+    }
+
+    #[test]
+    fn portable_bundle_matches_python() {
+        #[derive(serde::Deserialize)]
+        struct PortableBundle {
+            schema_version: u32,
+            assembly: AssemblyClaim,
+            assembly_commitment: Hash32,
+            evidence: EvidenceClaim,
+            evidence_digest: Hash32,
+        }
+
+        let bundle: PortableBundle = serde_json::from_str(include_str!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../evidence/portable/evidence.json"
+        )))
+        .unwrap();
+        assert_eq!(bundle.schema_version, 1);
+        assert_eq!(bundle.assembly.commitment().unwrap(), bundle.assembly_commitment);
+        assert_eq!(bundle.evidence.digest().unwrap(), bundle.evidence_digest);
+        assert_eq!(bundle.evidence.audit_status, AuditStatus::ReviewRequired);
+        assert!(bundle.evidence.validate_default_policy().is_err());
+        for artifact in &bundle.evidence.artifacts {
+            artifact.validate().unwrap();
+        }
     }
 }

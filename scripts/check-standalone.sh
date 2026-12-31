@@ -65,10 +65,18 @@ cargo test --workspace --locked
 mkdir -p "$CLEAN/tmp"
 (
   cd "$CLEAN"
-  CARGO_TARGET_DIR="$CLEAN/cargo-nocompiler" \
-  ASM_PROOFS_LAKE_DIR="$CLEAN/lake-nocompiler" \
-  TMPDIR="$CLEAN/tmp" \
-    ./scripts/spike-leaf.sh
+  export CARGO_TARGET_DIR="$CLEAN/cargo-nocompiler"
+  export ASM_PROOFS_LAKE_DIR="$CLEAN/lake-nocompiler"
+  export TMPDIR="$CLEAN/tmp"
+  ./scripts/export-evidence.sh "$CLEAN/exported"
+  ./scripts/verify-bundle.sh "$CLEAN/exported/evidence.json"
+  if ./scripts/verify-bundle.sh \
+    "$CLEAN/exported/evidence.json" --require-auto-approval \
+    >"$CLEAN/auto-approval.log" 2>&1; then
+    printf 'ERROR: review-required bundle was auto-approved\n' >&2
+    exit 1
+  fi
+  grep -q "bundle is not auto-approvable" "$CLEAN/auto-approval.log"
 )
 
 MISSING=()
@@ -82,4 +90,4 @@ if (( ${#MISSING[@]} )); then
 else
   printf 'COVERAGE OPEN: Aeneas Rust translation is not part of the Task 02 smoke test\n'
 fi
-printf 'PASS: independent Rust, Lean, and QEMU checks completed\n'
+printf 'PASS: independent Rust, Lean, portable evidence, and QEMU checks completed\n'
